@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src &apos;none&apos;; script-src &apos;unsafe-inline&apos;; style-src &apos;unsafe-inline&apos;; img-src data:; connect-src &apos;none&apos;; form-action &apos;none&apos;"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Flora Desk · 花間花店</title>
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src &apos;none&apos;; script-src &apos;unsafe-inline&apos;; style-src &apos;unsafe-inline&apos;; img-src data:; connect-src &apos;none&apos;; form-action &apos;none&apos;"><meta name="viewport" content="width=device-width,initial-scale=1"><title>31 Florist · 店員工作台</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font:14px/1.55 -apple-system,BlinkMacSystemFont,"PingFang TC",system-ui,sans-serif;color:#19283b;--line:#e3e8ed;--green:#087d69;--muted:#69788b;background:white}button,input,textarea,a{font:inherit;color:inherit}button,a{display:inline-flex;justify-content:center;align-items:center;gap:8px;cursor:pointer;border:none;text-decoration:none;background:none;padding:8px 11px;border-radius:8px;font-weight:500}button:hover,a:hover{background:#edf3f4}button:disabled{opacity:.45;cursor:default}svg{width:18px;height:18px;flex:none;vertical-align:middle}small,.muted,time{color:var(--muted);font-size:12px}h1,h2,h3,p{margin:0}h1{font-size:19px}h2{font-size:16px}h3{font-size:14px}[hidden]{display:none!important}.flex,.between{display:flex;align-items:center;gap:10px}.between{justify-content:space-between}.primary{background:var(--green);color:white}.primary:hover{background:#086454}.outline{border:1px solid #dce3e9;background:white}.dot:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;background:currentColor}.pill{font-size:12px;font-weight:500;display:inline-flex;align-items:center;white-space:nowrap;padding:4px 9px;border-radius:6px;color:#08765f;background:#e3f6ee}.amber{color:#a25b0c;background:#fff1d8}
 #app{display:grid;grid-template:66px minmax(0,1fr)/190px 294px minmax(0,1fr) 280px;height:100dvh}nav{background:#132637;color:#bbcad7;grid-row:1/3;padding:0 13px 18px;display:flex;flex-direction:column;gap:5px}.brand{font:bold 21px/1.2 -apple-system,system-ui;color:white;letter-spacing:-.6px;height:77px;padding-left:8px}.brand svg{width:33px;height:33px;color:#54dfb4}nav small{color:#899fb2;margin:23px 12px 5px;font-size:11px;letter-spacing:1.2px}nav button,nav a{justify-content:start;padding:11px 13px;gap:13px}nav button:hover,nav a:hover{background:#233949}nav .selected{background:#205149;color:#d3fff3}nav .selected svg{color:#72e6c4}.spacer{flex:1}.account{border-top:1px solid #334555;padding:19px 5px 0;color:white}.account small{margin:0;display:block;letter-spacing:0}header{grid-column:2/-1;border-bottom:1px solid var(--line);padding:0 24px}header .flex{gap:14px}.vr{height:18px;border-left:1px solid var(--line)}#list,#info{overflow:auto}#list{border-right:1px solid var(--line);padding:20px 13px}.search{background:#f4f6f8;color:var(--muted);border:1px solid var(--line);padding:9px 12px;border-radius:8px}input,textarea{border:none;background:none;outline:none;width:100%;min-width:0;resize:none}.search:focus-within,form:focus-within{border-color:#15967d}.filters{border-bottom:1px solid var(--line);margin:8px 3px 10px;display:flex;justify-content:space-between}.filters button{font-size:13px;padding:11px 5px;border-radius:0;color:var(--muted)}.filters .on{color:var(--green);box-shadow:0 2px var(--green);font-weight:600}.avatar{border-radius:50%;width:39px;height:39px;flex:none;background:var(--bg,#d4eee9);color:var(--fg,#146957);display:grid;place-items:center;font:600 14px system-ui}.contact{display:flex;align-items:flex-start;gap:11px;padding:14px 10px;width:100%;text-align:left;margin-bottom:3px}.contact.active{background:#e6f5f1;box-shadow:inset 3px 0 var(--green)}.contact>div:not(.avatar){flex:1;min-width:0}.preview{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#617182;font-size:13px;margin-top:5px;font-weight:400}.contact time{font-size:11px}.caption{margin:24px 10px 10px;letter-spacing:1px;font-size:11px;color:var(--muted)}.contact .pill{font-size:11px;padding:2px 6px;margin-top:7px}
@@ -88,20 +88,49 @@ main{background:#f5f7f9;display:flex;flex-direction:column;min-height:0}.top{bac
  #app #cards p{font-size:12px;margin:0}
  #app .period button{flex-shrink:0}
 }
+#app.workspace #workspace{background:white}
+#app header{box-shadow:none}
+#app #status{font-size:11px;color:#65716c;background:none;padding:0}
+#app #status:before{display:none}
+#app .period{color:#707873;margin-top:5px}
+#app .stats{padding:7px 0 16px;border-bottom:1px solid var(--line)}
+#app .stat{display:flex;flex-direction:column-reverse;align-items:flex-start;border:0;padding:0;color:#69746f}
+#app .stat strong{color:#172621;font-size:24px;font-weight:600}
+#app .taskbar{margin:6px 0 0}
+#app .taskbar button,.allChats{color:#27604b}
+#app .taskbar button{padding-right:0}
+#app .caseRow{display:block;padding:10px 0;border-bottom:1px solid var(--line);border-radius:0}
+.caseRow>div{display:flex;gap:9px;align-items:baseline}
+.caseRow b{font-size:15px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.caseRow time{margin-left:auto;font-size:11px;color:#727974}
+.caseRow small{font-size:12px;color:#68756f;white-space:nowrap}
+.caseRow span{color:#30604d;flex:none;font-size:12px}
+.caseRow .preview{margin:2px 0 0;color:#5c6461}
+#app .caseRow:hover{background:#f7f9f8}
+.shopMenu{display:grid}
+.shopMenu>*{padding:13px 0;justify-content:flex-start;border-bottom:1px solid #eee}
+#app .contact .avatar,#app .contact .pill:before{display:none}
+#app .contact>div:not(.avatar){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+#app .contact .between{grid-column:1/-1}
+#app .contact .pill{background:none;color:#42604e;padding:0 0 0 6px}
+#app .account{color:#43514b}
+@media(max-width:800px){
+#app nav :is(a,button){width:20%;background:none}
+#app.workspace #workspace{padding:8px 16px 18px}
+#app header{padding:0 16px}
+#app #cards .queue{gap:2px}
+}
 </style>
 <div id="app">
-<nav><div class="brand flex"><svg viewBox="0 0 40 40" fill="currentColor"><path id="leaf" d="M19 19Q4 18 4 4Q18 4 19 19"/><use href="#leaf" transform="rotate(90 20 20)"/><use href="#leaf" transform="rotate(180 20 20)"/><use href="#leaf" transform="rotate(270 20 20)"/><circle cx="20" cy="20" r="3"/></svg><span>Flora Desk</span></div>
+<nav><div class="brand flex"><svg viewBox="0 0 40 40" fill="currentColor"><path id="leaf" d="M19 19Q4 18 4 4Q18 4 19 19"/><use href="#leaf" transform="rotate(90 20 20)"/><use href="#leaf" transform="rotate(180 20 20)"/><use href="#leaf" transform="rotate(270 20 20)"/><circle cx="20" cy="20" r="3"/></svg><span>31 Florist</span></div>
 <small>工作空間</small>
 <a href="?page=/" title="營運總覽" data-short="總覽" data-icon="chart"><span>營運總覽</span></a>
 <a href="?page=/inbox" title="對話收件匣" data-short="對話" data-icon="inbox"><span>對話收件匣</span></a>
 <a href="?page=/products" title="商品管理" data-short="商品" data-icon="bag"><span>商品管理</span></a>
-<a href="?page=/faq" title="知識庫" data-short="問答" data-icon="tag"><span>知識庫</span></a>
-<a href="?page=/#usage" title="用量與費用" data-short="費用" data-icon="cash"><span>用量與費用</span></a>
-<small>管理</small>
-<a title="顧客模擬器" href="?page=/guest" data-short="試聊" data-icon="phone"><span>顧客模擬器</span></a>
-<button title="連線設定" onclick="show('settings')" data-short="設定" data-icon="gear"><span>連線設定</span></button>
-<div class="spacer"></div><div class="account flex"><div class="avatar">花</div><div>花間花店<small>店員工作台</small></div></div></nav>
-<header class="between"><div class="flex"><h1>對話收件匣</h1><span class="vr"></span><small id="mode"></small></div><div class="flex"><span class="pill dot" id="status">連線中</span><a class="outline" href="?page=/guest" data-icon="external">顧客試聊</a></div></header><section id="workspace"><div class="surface" id="surface"></div><section class="surface" id="usage"></section></section>
+<a href="?page=/trial" title="顧客試聊" data-short="試聊" data-icon="phone"><span>顧客試聊</span></a>
+<button title="更多" data-short="更多" data-icon="gear" onclick="show('more')"><span>更多</span></button>
+<div class="spacer"></div><div class="account flex"><div class="avatar">花</div><div>31 Florist<small>店員工作台</small></div></div></nav>
+<header class="between"><div class="flex"><h1>對話收件匣</h1><span class="vr"></span><small id="mode"></small></div><div class="flex"><span class="pill dot" id="status">連線中</span><a class="outline" href="?page=/trial" data-icon="external">顧客試聊</a></div></header><section id="workspace"><div class="surface" id="surface"></div><section class="surface" id="usage"></section></section>
 <section id="list"><div class="search flex" data-icon="search"><input type="search" id="search" placeholder="搜尋顧客或對話" oninput="list()"></div><div class="filters" id="filters"></div><div id="rooms"></div></section>
 <main><div class="top between"><div class="flex"><button class="mobile" aria-label="對話列表" data-icon="back" onclick="$('app').classList.add('listing')"></button><div id="face"></div><div><h2 id="name"></h2><small id="channel"></small></div></div><div class="flex"><button id="toggle" class="primary"></button><button class="compact" aria-label="對話詳情" data-icon="info" onclick="show('detail')"></button></div></div>
 <div id="log"></div><footer><form id="sf"><textarea placeholder="輸入訊息" maxlength="1500" required></textarea><div class="between"><div class="flex tools"><button type="button" data-icon="bolt" onclick="show('snips')">快捷回覆</button><button type="button" data-icon="bag" onclick="show('catalog')">商品</button></div><button class="primary" data-icon="send" id="send">傳送</button></div></form><div id="readonly" class="notice">唯讀範例 · 切換至本機測試即可操作接管</div></footer></main>
@@ -489,14 +518,43 @@ function processSale(r,text,items,model={},now=Date.now()){
  return next(say('请核对选款（尚未下单）','Review only · not ordered','Semakan sahaja · belum ditempah')+'\n'+caption(item)+'\n'+f.date+' · '+f.zone+' · '+say('合计 ','Total ','Jumlah ')+amount+'\n💌 '+(f.card||'—')+'\n'+say('回复「确认」请店员核实库存与时段。','Reply confirm for staff to check availability.','Balas confirm untuk semakan stok dan masa.'))
 }
 
-const memoryKey='flora-public-example-v1'
+const memoryKey='flora-shop-demo-v2'
 const page=new URLSearchParams(location.search).get('page')||'/'
 const blank=()=>({id:'wa0001',name:'試聊顧客',log:[],facts:{},manual:false})
 const version=rows=>({rev:0,history:[{at:Date.now(),rows}]})
 let db
 try{db=JSON.parse(sessionStorage.getItem(memoryKey))}catch{}
 db??={rooms:{wa0001:blank(),wa0002:{...blank(),id:'wa0002',name:'Chloe Tan',manual:true,order:true,reason:'待確認送花時段',facts:{event:'生日',zone:'PJ',budget:150},log:[{who:'顧客',text:'明天想送生日花到 PJ，預算 RM150。',at:Date.now()-3600000},{who:'規則',text:'柔光粉玫瑰含配送 RM144。',photo:photoIds[2],status:'read',at:Date.now()-3500000},{who:'顧客',text:'我想訂這款，請幫我確認下午能送嗎？',at:Date.now()-3400000}]}},books:{products:version([['向日葵','晴日',79],['白桔梗','初雪',99],['粉玫瑰','柔光',129],['紅玫瑰','暮色',189]].map((x,i)=>[...x,true,photoIds[i]])),faq:version([['營業時間','示範花店每天上午 9 點至下午 6 點營業。'],['可以代寫卡片嗎','可以，請告訴我想寫的祝福語。']])}}
+if(!db.shopSeed){
+ db.shopSeed=true
+ const cases=[
+ ['Mei Ling',3,'生日','PJ',150,2,'今天想送媽媽一束粉色的花。','柔光粉玫瑰 RM129，送到 PJ 共 RM144。','今天五點前能送到嗎？','急件'],
+ ['Daniel Lim',8,'紀念日','KL',220,3,'I need red roses for our anniversary.','The red rose bouquet is RM189, plus RM20 delivery to KL.','Please add a card saying “Happy anniversary”.','訂單'],
+ ['林欣怡',14,'畢業','自取',100,0,'有適合畢業典禮的花嗎？','晴日向日葵 RM79，可以到店自取。','我要訂兩束，明早十點來拿。','訂單'],
+ ['Aina',19,'生日','PJ',130,1,'Ada bunga putih bawah RM130?','Boleh, sejambak ini RM99. Penghantaran ke PJ RM15.','Boleh tukar warna pembalut?','人工'],
+ ['Marcus Ng',27,'紀念日','KL',250,3,'想送太太紅玫瑰。','暮色紅玫瑰 RM189，配送 KL 另加 RM20。','想請花藝師幫忙配別的花材。','人工'],
+ ['林佩珊',42,'探訪','自取',120,1,'探病想要清淡一點。','初雪白桔梗 RM99，可以選白色包裝。','可以幫我換成小花籃嗎？','人工'],
+ ['Sarah Lee',55,'生日','PJ',160,2,'Can I send pink roses to PJ?','Yes, RM144 including delivery.','I need to change the delivery time.','人工'],
+ ['Jason Wong',70,'畢業','自取',90,0,'畢業花束有什麼選擇？','晴日向日葵 RM79，在預算內。'],
+ ['陳美玲',88,'生日','KL',160,2,'粉玫瑰送 KL 多少錢？','柔光 RM129，加上運費共 RM149。'],
+ ['Farah',110,'生日','自取',100,1,'Boleh ambil sendiri?','Boleh. Waktu operasi kami 9 pagi hingga 6 petang.'],
+ ['Alex Chan',146,'紀念日','PJ',210,3,'紅玫瑰有照片嗎？','這是暮色紅玫瑰，含 PJ 配送 RM204。'],
+ ['鄭慧敏',188,'祝賀','自取',90,0,'有一百以內的花束嗎？','晴日向日葵 RM79，可以免費代寫卡片。'],
+ ['Rachel',230,'生日','KL',120,1,'Any white flowers within RM120?','White lisianthus is RM119 with delivery to KL.'],
+ ['Kelvin Goh',301,'生日','PJ',120,0,'向日葵送到 PJ 呢？','晴日 RM79，配送費 RM15，共 RM94。'],
+ ['許家恩',355,'紀念日','自取',150,2,'可以附上小卡嗎？','可以，請告訴我想寫的祝福語。']
+ ]
+ cases.forEach(([name,mins,event,zone,budget,i,q,a,follow,kind],n)=>{
+ const id='wa'+String(n+3).padStart(4,'0'),at=Date.now()-mins*60000
+ const log=[{who:'顧客',text:q,at:at-120000},{who:'規則',text:a,photo:photoIds[i],status:'read',at:at-60000}]
+ if(follow)log.push({who:'顧客',text:follow,at})
+ db.rooms[id]={...blank(),id,name,manual:!!follow,order:kind==='訂單',facts:{event,zone,budget},log}
+ })
+ db.books.faq.history[0].rows.push(['花束怎麼保鮮','每天換水、斜剪花腳，避免陽光直射。'],['可以自取嗎','可以，請先和店員確認取花時段。'],['可以停車嗎','門口可短暫停車取花，車位以現場為準。'],['可以換包裝嗎','可以告訴我們喜歡的顏色，店員會確認材料。'],['可以匿名送花嗎','可以，請先和店員確認卡片上的署名。'])
+}
+
 const save=()=>{try{sessionStorage.setItem(memoryKey,JSON.stringify(db))}catch{}}
+save()
 const json=x=>Response.json(x),end=n=>new Response('',{status:n})
 async function fetch(url,opts={}){
  const u=new URL(url,'https://demo.invalid'),d=opts.body?JSON.parse(opts.body):{}
@@ -578,18 +636,13 @@ async function fetch(url,opts={}){
 }
 ;return {pictures,photoOK,page,fetch,memoryKey,urgent}})();
 
-const $=i=>document.getElementById(i),solo=page==='/guest'
+const $=i=>document.getElementById(i),solo=page==='/guest'||page==='/trial'
 $('app').hidden=solo;$('guest').hidden=!solo
 const paths={inbox:'M3 5h18v14H3z M3 13h5l2 3h4l2-3h5',bag:'M4 7h16l1 14H3z M9 9V6a3 3 0 0 1 6 0v3',chart:'M4 3v18h17M9 16v-5m5 5V5m5 11V8',phone:'M7 2h10q2 0 2 2v16q0 2-2 2H7q-2 0-2-2V4q0-2 2-2M11 18h2',gear:'M3 7h4m4 0h10M3 17h10m4 0h4M7 5h4v4H7zM13 15h4v4h-4z',external:'M14 3h7v7m0-7L10 14M10 5H4v15h15v-6',search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6',send:'M3 3l18 9-18 9 3-9zM6 12h15',bolt:'M14 2 4 14h7l-1 8 10-13h-7z',close:'M6 6l12 12M18 6 6 18',back:'M15 5 8 12l7 7',info:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 11v5m0-9v1',user:'M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 6 0 0 1 16 0',date:'M3 5h18v16H3zM7 3v4m10-4v4M3 10h18',pin:'M19 10q0 5-7 12-7-7-7-12a7 7 0 1 1 14 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0',cash:'M2 5h20v14H2zM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',tag:'M3 3h9l9 9-9 9-9-9zM8 8h.2'}
 const icon=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/></svg>'
 document.querySelectorAll('[data-icon]').forEach(e=>e.insertAdjacentHTML('afterbegin',icon(e.dataset.icon)))
 let id='wa0001',state,last='',tabs='',busy=false,filter=0
-const samples=[
-['Yuki Tan','YT','#e6e2fc','#6754ab','明天下午可以自取嗎？','可以先告訴我預算嗎？我幫你選幾款適合畢業的花束。','畢業','自取'],
-['陳欣怡','陳','#fae3dc','#ae5743','想訂週年紀念花束，預算 RM200','我想跟花藝師討論一下配色。','紀念日','PJ',200],
-['Amelia Lee','AL','#d9eaff','#3666a4','Can you deliver to KL tomorrow?','Delivery to KL is RM20. What’s your budget?','生日','KL'],
-['林慧敏','林','#f8ebca','#94652b','想要粉色玫瑰，預算 RM150','粉玫瑰加 PJ 配送費，合計 RM144。','生日','PJ',150]
-].map(([name,initial,bg,fg,a,b,event,zone,budget],i)=>({name,initial,bg,fg,id:'sample'+i,sample:true,manual:i===1,facts:{event,zone,budget},log:[a,b].map((text,j)=>({who:j&&i!==1?'AI':'顧客',text,at:Date.now()-(i+1)*1050000+j*30000}))}))
+const samples=[]
 const current=()=>state.rooms[id]||samples.find(r=>r.id===id)
 const title=r=>r.name||(r.id==='local'?'本機測試顧客':'顧客 · '+r.id.slice(-4))
 const channel=r=>r.sample?'WhatsApp · 唯讀範例':r.id==='local'?'顧客模擬器 · 本機':'示範顧客 · '+r.id.slice(2)
@@ -599,7 +652,7 @@ const esc=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll
 const badge=r=>'<span class="pill dot '+(r.manual?'amber':'')+'">'+(r.manual?(r.reason==='店員已接管'?'人工接管':'待人工'):'自動接待')+'</span>'
 function list(){
  if(!state)return
- const rooms=Object.values(state.rooms),q=$('search').value.toLowerCase()
+ const rooms=Object.values(state.rooms).filter(r=>r.log.length).sort((a,b)=>b.log.at(-1).at-a.log.at(-1).at),q=$('search').value.toLowerCase()
  $('filters').replaceChildren()
  const match=(r,f)=>!f||r.manual===(f===1)
  ;['全部','人工','自動'].forEach((t,i)=>{let b=document.createElement('button');b.textContent=t+' '+rooms.filter(r=>match(r,i)).length;b.className=i===filter?'on':'';b.onclick=()=>{filter=i;list()};$('filters').append(b)})
@@ -611,11 +664,11 @@ function list(){
  const search=r=>title(r).toLowerCase().includes(q)||r.log.some(m=>m.text.toLowerCase().includes(q))
  rooms.filter(r=>match(r,filter)&&search(r)).forEach(card)
  if(!box.children.length)box.innerHTML='<div class="notice">沒有符合的對話</div>'
- if(!filter&&!q){box.insertAdjacentHTML('beforeend','<div class="caption">範例對話 · 唯讀</div>');samples.forEach(card)}
+
 }
 function log(el,r){
  const box=$(el);box.replaceChildren();let date=''
- if(!r.log.length)box.innerHTML='<div class="notice">'+(solo?'歡迎來到花間花店，試試下方的快捷訊息。':'等待顧客訊息<br><a class="outline" href="?page=/guest">開啟顧客模擬器 ↗</a>')+'</div>'
+ if(!r.log.length)box.innerHTML='<div class="notice">'+(solo?'歡迎來到31 Florist，試試下方的快捷訊息。':'等待顧客訊息<br><a class="outline" href="?page=/trial">開啟顧客模擬器 ↗</a>')+'</div>'
  for(let m of r.log){
  let day=new Date(m.at).toLocaleDateString('zh-TW')
  if(day!==date){date=day;box.insertAdjacentHTML('beforeend','<div class="day">'+(day===new Date().toLocaleDateString('zh-TW')?'今天 · ':'')+day+'</div>')}
@@ -626,7 +679,7 @@ function log(el,r){
  box.scrollTop=box.scrollHeight
 }
 function details(r){
- const actions=r.id.startsWith('wa')?'<div class="box">'+btn(r.order?'取消訂單標記':'標記下單意向',"work('order',id)")+btn(r.closed===r.log.length?'重新跟進':'已處理',"work('"+(r.closed===r.log.length?'undo':'close')+"',id)")+'</div>':''
+ const actions=r.id.startsWith('wa')?'<div class="box">'+btn(r.order?'取消訂單標記':'標記下單意向',"work('order',current().id)")+btn(r.closed===r.log.length?'重新跟進':'已處理',"work('"+(r.closed===r.log.length?'undo':'close')+"',current().id)")+'</div>':''
 
  const f=r.facts
  const row=(k,t,v)=>'<div class="row"><span>'+icon(k)+t+'</span><b>'+esc(v||'未提供')+'</b></div>'
@@ -652,10 +705,16 @@ function show(k){
  let r=current(),box=$('panel')
  $('heading').textContent={settings:'連線設定',catalog:'商品目錄',snips:'快捷回覆',detail:'對話詳情',cost:'用量與費用'}[k]
  $('cost').hidden=k!=='cost';box.replaceChildren()
+ if(k==='more'){
+ $('heading').textContent='更多'
+ box.innerHTML='<div class="shopMenu"><a href="?page=/faq">常見問答 ›</a><a href="?page=/fees">用量與費用 ›</a><button id="shiftNow">下班，重新計算來訊</button><a href="?page=/guest">店主連線試聊 ›</a><button id="redo">重設示範資料</button><small>虛構資料，請勿輸入個資。示範不會發送 WhatsApp。</small></div>'
+ $('shiftNow').onclick=()=>{$('modal').close();work('shift')}
+ $('redo').onclick=()=>{if(confirm('清除這次示範的變更？')){sessionStorage.removeItem(memoryKey);location.href='?page=/'}}
+ }
  if(k==='detail')box.innerHTML=details(r)
  if(k==='settings')box.innerHTML='<p>本頁只使用虛構資料與本機規則，不會發送 WhatsApp 訊息。請勿輸入個人資料。</p><button onclick="sessionStorage.removeItem(memoryKey);location.reload()">重設示範</button>'
  if(k==='catalog'||k==='snips'){
- const items=k==='catalog'?state.products.map(([n,p])=>n+' · RM'+p):['你好，我是花間花店的店員，請問想送什麼場合呢？','方便提供送花日期、地區和含運預算嗎？','我先為你確認花材和配送時段，請稍候。']
+ const items=k==='catalog'?state.products.map(([n,p])=>n+' · RM'+p):['你好，我是31 Florist的店員，請問想送什麼場合呢？','方便提供送花日期、地區和含運預算嗎？','我先為你確認花材和配送時段，請稍候。']
  box.innerHTML='<p class="muted">'+(k==='catalog'?'示範花款 · 配送另計，庫存待確認。':'')+(r.sample||!r.manual?'接管對話後即可插入回覆。':'點選後可在傳送前修改。')+'</p>'
  function insert(t){let b=document.createElement('button');b.style='width:100%;justify-content:space-between;text-align:left;margin:4px 0';b.className='outline';b.textContent=t;b.disabled=r.sample||!r.manual;b.onclick=()=>{$('sf')[0].value+=t;$('modal').close();$('sf')[0].focus()};box.append(b)}
  items.forEach(insert);if(k==='catalog'&&items.length)insert('目前有'+items.join('、')+'。配送費另計，花材以店員確認為準。')
@@ -669,9 +728,9 @@ async function refresh(){
  let changed=JSON.stringify(data.rooms)!==JSON.stringify(state?.rooms)
  state=data
  $('mode').textContent=floristEndpoint?'AI 試聊已配置 · 示範資料':'本機規則示範'
- $('status').textContent=state.wa?'WhatsApp 已配置':'互動示範'
- if(home)dash();else if(!storePage&&changed){if(!current())id='wa0001';render()}
- if(home)loadBill()
+ $('status').textContent=state.wa?'WhatsApp 已配置':'示範 · 勿填個資'
+ if(fees){loadBill();return;}if(home)dash();else if(!storePage&&changed){if(route==='/inbox'&&!location.hash&&!last)id=Object.values(state.rooms).sort((a,b)=>(b.log.at(-1)?.at||0)-(a.log.at(-1)?.at||0))[0].id;if(!current())id='wa0001';render()}
+
  }catch{$('status').textContent='連線中斷'}}
 $('sf')[0].onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('sf').requestSubmit()}}
 function chip(el,t,fn,active){let b=document.createElement('button');b.textContent=t;b.onclick=fn;if(active)b.className='active';$(el).append(b)}
@@ -773,7 +832,7 @@ function paintBill(){
  <p>每百萬輸入 / 快取 / 輸出 US$ ${f.input} / ${f.cached} / ${f.output}，匯率 ${f.fx}。僅供模擬。未回傳用量的調用有 ${u.unreported||0} 次。實際費用請填寫本月 AI 帳單。</p>
  <h3 style="margin-top:16px">其他支出 · 手動填寫</h3>
  ${Object.entries({...expenses,once:'一次性費用',tax:'稅費'}).map(([k,n])=>row(n,money(f[k]))).join('')}</div></div>
- <p>只計 Flora Desk 有記錄的流量，不含 Meta 控制台試發或其他渠道。按馬來西亞時間每月重算，正式結算依帳戶時區、收件市場、用量級距及供應商帳單為準。未啟用模板發送。</p>
+ <p>只計 31 Florist 有記錄的流量，不含 Meta 控制台試發或其他渠道。按馬來西亞時間每月重算，正式結算依帳戶時區、收件市場、用量級距及供應商帳單為準。未啟用模板發送。</p>
  <a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing" target="_blank">Meta 計費規則 ↗</a><a href="https://zymbler.com/whatsapp-api-pricing/malaysia/" target="_blank">馬來西亞參考價 ↗</a>
  </details></div>`
 }
@@ -814,10 +873,14 @@ const route=page,storePage=route==='/products'||route==='/faq',home=route==='/',
 const kind=prod?'products':'faq'
 let book,dirty=false,selected=-1,oldDash='',onlyOrders=false
 if(route==='/inbox'&&/^#wa\d+$/.test(location.hash))id=location.hash.slice(1)
-if(home||storePage){
+const fees=page==='/fees'||(home&&location.hash==='#usage')
+$('usage').hidden=!fees
+$('surface').hidden=fees
+if(route==='/inbox'&&!location.hash)$('app').classList.add('listing')
+if(home||storePage||fees){
  $('app').classList.add('workspace')
- document.querySelector('header h1').textContent=home?'營運總覽':prod?'商品管理':'知識庫'
- document.title=document.querySelector('header h1').textContent+' · Flora Desk'
+ document.querySelector('header h1').textContent=fees?'用量與費用':home?'31 Florist':prod?'商品管理':'知識庫'
+ document.title=document.querySelector('header h1').textContent+' · 31 Florist'
 }
 for(let link of document.querySelectorAll('nav a'))link.classList.toggle('selected',link.getAttribute('href')==='?page='+route)
 async function manage(op,data={}){
@@ -831,24 +894,24 @@ async function work(op,k){
  if(op==='shift'&&!confirm('從現在開始統計新訊息？未完成的待辦會保留，自動接待狀態不變。'))return
  let r=k&&state.rooms[k]
  if(op==='close'&&r.manual&&!confirm('標為已處理？此對話仍由人工接管，新訊息會重新列入待辦。'))return
- await manage(op,{id:k,length:r?.log.length});await refresh()
+ await manage(op,{id:k,length:r?.log.length});await refresh();if($('modal').open) $('modal').close()
  }catch(e){alert(e.message)}
 }
+function toggleOrders(){onlyOrders=!onlyOrders;dash()}
 function dash(){
  const d=state.overview,sig=JSON.stringify([d,onlyOrders,Math.floor(Date.now()/60000)])
  if(sig===oldDash)return
  oldDash=sig
  const queue=d.tasks.filter(t=>!onlyOrders||t.order),orders=d.tasks.filter(t=>t.order).length
  const stat=(name,count)=>'<div class="stat">'+name+'<strong>'+count+'</strong></div>'
- let html='<div class="between demoNote"><span>示範資料 · 請勿填寫個資</span><a href="?page=/guest">顧客試聊 ↗</a></div><div class="between period"><span>'+(d.since?'下班後 '+stamp(d.since)+' 起':'最近 24 小時')+' · 大馬時間</span><button class="outline" onclick="work(\'shift\')">下班開始累計</button></div>'
- html+='<div class="sheet stats">'+stat('待跟進',d.tasks.length)+stat('下單意向',orders)+stat('顧客數',d.people)+stat('收到訊息',d.count)+'</div>'
- if(!d.tasks.length){$('surface').innerHTML=html+'<h2>目前沒有待辦</h2>';return}
- html+='<div class="between taskbar"><h2>待辦清單 · '+queue.length+'</h2><button class="outline" onclick="onlyOrders=!onlyOrders;dash()">'+(onlyOrders?'查看全部':'只看下單意向')+'</button></div><p class="tasknote">含先前未完成對話 · 下單意向需店員確認</p><div class="sheet">'
- for(let t of queue){
- const r=state.rooms[t.id]
- html+='<div class="queue task"><a class="grow" href="?page=/inbox#'+t.id+'"><div><b>'+title(r)+'</b><span class="pill '+(t.priority<=2?'amber':'')+'">'+t.label+'</span></div><div class="preview">'+esc(t.text)+'</div></a><div><time>'+stamp(t.at)+'</time><button onclick="work(\'close\',\''+t.id+'\')">已處理</button></div></div>'
+ let html='<div class="period">'+(d.since?'下班後 · '+stamp(d.since)+' 起':'最近 24 小時')+'</div><div class="stats">'+stat('顧客',d.people)+stat('來訊',d.count)+stat('待跟進',d.tasks.length)+stat('想下單',orders)+'</div>'
+ html+='<div class="between taskbar"><h2>待跟進</h2><button aria-pressed="'+onlyOrders+'" onclick="toggleOrders()">'+(onlyOrders?'顯示全部':'只看下單意向')+'</button></div>'
+ for(const t of queue){
+ const r=state.rooms[t.id],f=r.facts||{}
+ html+='<a class="caseRow" href="?page=/inbox#'+t.id+'"><div><b>'+esc(title(r))+'</b><small>'+esc([f.zone,f.budget?'RM '+f.budget:''].filter(Boolean).join(' · '))+'</small><time>'+stamp(t.at).slice(-5)+'</time></div><div><span>'+t.label+'</span><div class="preview">'+esc(t.text)+'</div></div></a>'
  }
- $('surface').innerHTML=html+(queue.length?'':'<div class="box muted">沒有符合的待辦。</div>')+'</div><a href="?page=/inbox" style="color:var(--green)">查看所有對話 →</a>'
+ $('surface').innerHTML=html+(queue.length?'':'<p>目前沒有符合的待辦</p>')+'<a class="allChats" href="?page=/inbox">所有對話 →</a>'
+
 }
 const rows=()=>book.draft??book.history.at(-1).rows
 const fmt=r=>prod?r[0]+(r[1]?' · '+r[1]:'')+'　RM '+r[2].toFixed(2)+(r[3]?'':'　已下架'):r[0]+' — '+r[1]
@@ -917,6 +980,8 @@ async function upload(input){
 window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}})
 if(storePage)manage('read').then(b=>{book=b;editor()}).catch(e=>alert(e.message))
 
+// The published owner page wraps this script in a conditional block.
+Object.assign(window,{$,show,list,current,work,toggleOrders,forecast,editRates,setMonth,historyView,edit,downloadCSV,preview,review,removeRow,commit,restore,tryFAQ,upload})
 refresh();setInterval(refresh,home||storePage?3500:850)
 }
 </script></html>
