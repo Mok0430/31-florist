@@ -41,18 +41,65 @@ main{background:#f5f7f9;display:flex;flex-direction:column;min-height:0}.top{bac
 .photoLink{padding:0;display:block;width:fit-content}.thumb,.largeThumb,.chatPic,.emptyPic{display:block;object-fit:cover;border-radius:10px;width:54px;height:54px}.largeThumb,.emptyPic{width:110px;height:110px}.emptyPic{display:grid;place-items:center;background:#eef3f5;color:#73899a}.chatPic{width:min(240px,48vw);height:auto;margin-bottom:9px}.uploadBox{display:flex;gap:18px;margin:18px 0;align-items:center}.uploadBox p{margin-bottom:8px}.uploadBox small{display:block;color:#087d69}.bubble{white-space:pre-wrap}
 #usage{margin-top:22px;scroll-margin-top:16px}.costs{margin-top:12px}.totals,.ledger,.rates{display:grid;gap:18px;grid-template-columns:repeat(4,minmax(0,1fr));padding:22px 24px}.totals strong{display:block;font-size:21px;letter-spacing:-.4px;font-weight:600;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.totals>div:first-child strong{color:var(--green)}.measure,.costs details{padding:16px 24px;border-top:1px solid var(--line);font-size:13px}.measure .between{flex-wrap:wrap}.barTrack{height:6px;background:#e7eeed;margin:9px 0;border-radius:8px;overflow:hidden}.barTrack div{height:100%;border-radius:8px}.ledger{grid-template-columns:1fr 1fr;gap:36px;padding:18px 0}.ledger .row{margin-top:7px}.costs summary{cursor:pointer;color:var(--green);font-weight:600}.costs a{padding:7px 8px 0 0;color:var(--green)}.rates{grid-template-columns:repeat(3,1fr);padding:10px 0 20px;gap:10px}#rateform{padding:0;border:none;box-shadow:none}#rateform p{font-size:13px}.costs small{line-height:1.5}
 @media(max-width:950px){.totals{grid-template-columns:1fr 1fr}.ledger{grid-template-columns:1fr}.totals,.measure,.costs details{padding:15px}.rates{grid-template-columns:1fr 1fr}.totals strong{font-size:18px}}
+/* Compact merchant workspace */
+#app{--green:#235c50;--line:#e4e7e6;color:#222b29}
+#app.workspace #workspace{background:#f7f8f8;padding:20px}
+#app nav{background:white;color:#596461;border-top:1px solid var(--line);border-right:1px solid var(--line)}
+#app nav :is(.selected,a:hover,button:hover),#app .contact.active{background:#edf3f1;color:var(--green)}
+#app nav .selected svg{color:inherit}
+#app .avatar,#app .pill{background:#eff1f1;color:#495451}
+#app .pill.amber{background:#f7f1e7;color:#895412}
+#app .contact{padding:9px;gap:8px;border-bottom:1px solid var(--line);margin:0}
+#app .contact :is(.pill,.preview){margin-top:2px}
+#app .sheet{margin:9px 0;border-radius:8px}
+#app .stats{grid-template-columns:repeat(4,minmax(0,1fr));padding:10px 0}
+#app .stat{padding:0 3px;text-align:center;color:#58635f}
+#app .stat strong{font-size:23px;line-height:1.2}
+#app .queue{padding:9px 12px;gap:8px}
+#app .queue .grow{overflow-wrap:anywhere}
+#app .queue .preview{margin:1px 0}
+#app .task .grow{display:block;text-align:left;padding:2px}#app .period{font-size:12px;color:#56615d}
+#app .period button,#app .taskbar button{padding:5px 7px;font-size:12px;min-height:36px}
+#app .demoNote{font-size:12px;gap:3px}
+#app .demoNote a{padding:6px 0;color:var(--green);white-space:nowrap}
+#app .tasknote{font-size:12px;color:#64716b;margin:0 0 6px}
+@media(max-width:800px){
+ #app,#app.workspace{grid-template:46px minmax(0,1fr) calc(53px + env(safe-area-inset-bottom))/minmax(0,1fr)}
+ #app.workspace #workspace{padding:8px 10px 20px}
+ #app nav{padding:2px 1px calc(2px + env(safe-area-inset-bottom))}
+ #app nav :is(a,button){flex-direction:column;gap:2px;padding:3px 0;font-size:11px;border-radius:6px}
+ #app nav :is(a,button)::after{content:attr(data-short)}
+ #app nav svg{width:18px;height:18px}
+ #app header h1,#app .surface h1{font-size:17px}
+ #app .surface .box,#app .totals,#app .measure,#app .costs details{padding:9px;gap:8px}
+ #app .surface .toolsbar{gap:4px}
+ #app .queue.task{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 4px;padding:6px 8px}
+ #app .task .grow{display:block;min-width:0;padding:2px;text-align:left}
+ #app .task .pill{padding:1px 4px;font-size:11px}
+ #app .task time{display:block;font-size:11px;text-align:center}
+ #app .task button{color:var(--green);padding:4px 7px;min-height:36px;font-size:12px}
+ #app #cards .queue{display:grid;grid-template-columns:minmax(0,1fr) auto auto;padding:6px 0;gap:2px 4px;font-size:13px}
+ #app #cards .queue:has(>b){grid-template-columns:42px minmax(0,1fr) auto auto auto}
+ #app #cards .queue:has(>b)>:first-child,#app #cards .queue:has(>b) .grow,#app #cards .queue:has(>b) button{grid-row:1/3}
+ #app #cards .queue>b{grid-column:3;grid-row:2;font-size:11px}
+ #app #cards .queue .pill{grid-column:3;grid-row:1;justify-self:center;font-size:10px;padding:1px 4px;margin:0}
+ #app #cards :is(.thumb,.emptyPic){width:40px!important;height:40px!important}
+ #app #cards button{padding:4px;min-height:40px;font-size:12px}
+ #app #cards p{font-size:12px;margin:0}
+ #app .period button{flex-shrink:0}
+}
 </style>
 <div id="app">
 <nav><div class="brand flex"><svg viewBox="0 0 40 40" fill="currentColor"><path id="leaf" d="M19 19Q4 18 4 4Q18 4 19 19"/><use href="#leaf" transform="rotate(90 20 20)"/><use href="#leaf" transform="rotate(180 20 20)"/><use href="#leaf" transform="rotate(270 20 20)"/><circle cx="20" cy="20" r="3"/></svg><span>Flora Desk</span></div>
 <small>工作空間</small>
-<a href="?page=/" title="營運總覽" data-icon="chart"><span>營運總覽</span></a>
-<a href="?page=/inbox" title="對話收件匣" data-icon="inbox"><span>對話收件匣</span></a>
-<a href="?page=/products" title="商品管理" data-icon="bag"><span>商品管理</span></a>
-<a href="?page=/faq" title="知識庫" data-icon="tag"><span>知識庫</span></a>
-<a href="?page=/#usage" title="用量與費用" data-icon="cash"><span>用量與費用</span></a>
+<a href="?page=/" title="營運總覽" data-short="總覽" data-icon="chart"><span>營運總覽</span></a>
+<a href="?page=/inbox" title="對話收件匣" data-short="對話" data-icon="inbox"><span>對話收件匣</span></a>
+<a href="?page=/products" title="商品管理" data-short="商品" data-icon="bag"><span>商品管理</span></a>
+<a href="?page=/faq" title="知識庫" data-short="問答" data-icon="tag"><span>知識庫</span></a>
+<a href="?page=/#usage" title="用量與費用" data-short="費用" data-icon="cash"><span>用量與費用</span></a>
 <small>管理</small>
-<a title="顧客模擬器" href="?page=/guest" data-icon="phone"><span>顧客模擬器</span></a>
-<button title="連線設定" onclick="show('settings')" data-icon="gear"><span>連線設定</span></button>
+<a title="顧客模擬器" href="?page=/guest" data-short="試聊" data-icon="phone"><span>顧客模擬器</span></a>
+<button title="連線設定" onclick="show('settings')" data-short="設定" data-icon="gear"><span>連線設定</span></button>
 <div class="spacer"></div><div class="account flex"><div class="avatar">花</div><div>花間花店<small>店員工作台</small></div></div></nav>
 <header class="between"><div class="flex"><h1>對話收件匣</h1><span class="vr"></span><small id="mode"></small></div><div class="flex"><span class="pill dot" id="status">連線中</span><a class="outline" href="?page=/guest" data-icon="external">顧客試聊</a></div></header><section id="workspace"><div class="surface" id="surface"></div><section class="surface" id="usage"></section></section>
 <section id="list"><div class="search flex" data-icon="search"><input type="search" id="search" placeholder="搜尋顧客或對話" oninput="list()"></div><div class="filters" id="filters"></div><div id="rooms"></div></section>
@@ -793,13 +840,13 @@ function dash(){
  oldDash=sig
  const queue=d.tasks.filter(t=>!onlyOrders||t.order),orders=d.tasks.filter(t=>t.order).length
  const stat=(name,count)=>'<div class="stat">'+name+'<strong>'+count+'</strong></div>'
- let html='<div class="between" style="margin-bottom:20px"><small>互動示範 · 虛構資料 · 請勿填寫個人資料</small><a class="primary" href="?page=/guest">顧客試聊 ↗</a></div><div class="between"><div><h1>'+(d.tasks.length?'有 '+d.tasks.length+' 位顧客需要跟進':'目前沒有待辦')+'</h1><p>'+(d.since?'從 '+stamp(d.since)+' 下班後至今':'最近 24 小時')+' · 馬來西亞時間 · 示範資料</p></div><button class="outline" onclick="work(\'shift\')">'+icon('date')+'下班，開始累計</button></div>'
- html+='<div class="sheet stats">'+stat('未完成跟進',d.tasks.length)+stat('其中有下單意向',orders)+stat('收到訊息 · '+d.people+' 位顧客',d.count)+'</div>'
- if(!d.tasks.length){$('surface').innerHTML=html;return}
- html+='<div class="between"><h2>待辦清單</h2><button class="outline" onclick="onlyOrders=!onlyOrders;dash()">'+(onlyOrders?'查看全部':'只看下單意向')+'</button></div><p>包含之前未完成的對話，每位顧客列一項。下單意向需店員確認。</p><div class="sheet">'
+ let html='<div class="between demoNote"><span>示範資料 · 請勿填寫個資</span><a href="?page=/guest">顧客試聊 ↗</a></div><div class="between period"><span>'+(d.since?'下班後 '+stamp(d.since)+' 起':'最近 24 小時')+' · 大馬時間</span><button class="outline" onclick="work(\'shift\')">下班開始累計</button></div>'
+ html+='<div class="sheet stats">'+stat('待跟進',d.tasks.length)+stat('下單意向',orders)+stat('顧客數',d.people)+stat('收到訊息',d.count)+'</div>'
+ if(!d.tasks.length){$('surface').innerHTML=html+'<h2>目前沒有待辦</h2>';return}
+ html+='<div class="between taskbar"><h2>待辦清單 · '+queue.length+'</h2><button class="outline" onclick="onlyOrders=!onlyOrders;dash()">'+(onlyOrders?'查看全部':'只看下單意向')+'</button></div><p class="tasknote">含先前未完成對話 · 下單意向需店員確認</p><div class="sheet">'
  for(let t of queue){
  const r=state.rooms[t.id]
- html+='<div class="queue">'+avatar(r)+'<div class="grow"><b>'+title(r)+'</b><span class="pill '+(t.priority<=2?'amber':'')+'">'+t.label+'</span><div class="preview">'+esc(t.text)+'</div></div><time>'+stamp(t.at)+'</time><a class="primary" href="?page=/inbox#'+t.id+'">查看對話 '+icon('external')+'</a><button onclick="work(\'close\',\''+t.id+'\')">已處理</button></div>'
+ html+='<div class="queue task"><a class="grow" href="?page=/inbox#'+t.id+'"><div><b>'+title(r)+'</b><span class="pill '+(t.priority<=2?'amber':'')+'">'+t.label+'</span></div><div class="preview">'+esc(t.text)+'</div></a><div><time>'+stamp(t.at)+'</time><button onclick="work(\'close\',\''+t.id+'\')">已處理</button></div></div>'
  }
  $('surface').innerHTML=html+(queue.length?'':'<div class="box muted">沒有符合的待辦。</div>')+'</div><a href="?page=/inbox" style="color:var(--green)">查看所有對話 →</a>'
 }
