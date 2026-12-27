@@ -115,7 +115,7 @@ main{background:#f5f7f9;display:flex;flex-direction:column;min-height:0}.top{bac
 #app .contact .pill{background:none;color:#42604e;padding:0 0 0 6px}
 #app .account{color:#43514b}
 @media(max-width:800px){
-#app nav :is(a,button){width:20%;background:none}
+#app nav :is(a,button){width:25%;background:none}
 #app.workspace #workspace{padding:8px 16px 18px}
 #app header{padding:0 16px}
 #app #cards .queue{gap:2px}
@@ -124,18 +124,18 @@ main{background:#f5f7f9;display:flex;flex-direction:column;min-height:0}.top{bac
 <div id="app">
 <nav><div class="brand flex"><svg viewBox="0 0 40 40" fill="currentColor"><path id="leaf" d="M19 19Q4 18 4 4Q18 4 19 19"/><use href="#leaf" transform="rotate(90 20 20)"/><use href="#leaf" transform="rotate(180 20 20)"/><use href="#leaf" transform="rotate(270 20 20)"/><circle cx="20" cy="20" r="3"/></svg><span>31 Florist</span></div>
 <small>工作空間</small>
-<a href="?page=/" title="營運總覽" data-short="總覽" data-icon="chart"><span>營運總覽</span></a>
-<a href="?page=/inbox" title="對話收件匣" data-short="對話" data-icon="inbox"><span>對話收件匣</span></a>
-<a href="?page=/products" title="商品管理" data-short="商品" data-icon="bag"><span>商品管理</span></a>
-<a href="?page=/trial" title="顧客試聊" data-short="試聊" data-icon="phone"><span>顧客試聊</span></a>
+<a href="?v=shop4&page=/" title="營運總覽" data-short="總覽" data-icon="chart"><span>營運總覽</span></a>
+<a href="?v=shop4&page=/inbox" title="對話收件匣" data-short="對話" data-icon="inbox"><span>對話收件匣</span></a>
+<a href="?v=shop4&page=/products" title="商品管理" data-short="商品" data-icon="bag"><span>商品管理</span></a>
+
 <button title="更多" data-short="更多" data-icon="gear" onclick="show('more')"><span>更多</span></button>
 <div class="spacer"></div><div class="account flex"><div class="avatar">花</div><div>31 Florist<small>店員工作台</small></div></div></nav>
-<header class="between"><div class="flex"><h1>對話收件匣</h1><span class="vr"></span><small id="mode"></small></div><div class="flex"><span class="pill dot" id="status">連線中</span><a class="outline" href="?page=/trial" data-icon="external">顧客試聊</a></div></header><section id="workspace"><div class="surface" id="surface"></div><section class="surface" id="usage"></section></section>
+<header class="between"><div class="flex"><h1>對話收件匣</h1><span class="vr"></span><small id="mode"></small></div><div class="flex"><span class="pill dot" id="status">連線中</span></div></header><section id="workspace"><div class="surface" id="surface"></div><section class="surface" id="usage"></section></section>
 <section id="list"><div class="search flex" data-icon="search"><input type="search" id="search" placeholder="搜尋顧客或對話" oninput="list()"></div><div class="filters" id="filters"></div><div id="rooms"></div></section>
 <main><div class="top between"><div class="flex"><button class="mobile" aria-label="對話列表" data-icon="back" onclick="$('app').classList.add('listing')"></button><div id="face"></div><div><h2 id="name"></h2><small id="channel"></small></div></div><div class="flex"><button id="toggle" class="primary"></button><button class="compact" aria-label="對話詳情" data-icon="info" onclick="show('detail')"></button></div></div>
 <div id="log"></div><footer><form id="sf"><textarea placeholder="輸入訊息" maxlength="1500" required></textarea><div class="between"><div class="flex tools"><button type="button" data-icon="bolt" onclick="show('snips')">快捷回覆</button><button type="button" data-icon="bag" onclick="show('catalog')">商品</button></div><button class="primary" data-icon="send" id="send">傳送</button></div></form><div id="readonly" class="notice">唯讀範例 · 切換至本機測試即可操作接管</div></footer></main>
 <aside id="info"></aside></div>
-<section id="guest" hidden><div class="between top"><a href="?page=/inbox#wa0001">← 店員收件匣</a><b>顧客試聊</b><button id="reset" class="outline">重開對話</button></div><small id="replyMode" role="status" style="padding:7px 16px;background:white"></small><div id="g"></div><div id="quick"></div><form class="flex" id="gf"><input maxlength="1500" placeholder="輸入顧客訊息" required><button class="primary">傳送</button></form></section>
+<section id="guest" hidden><div class="between top"><a href="?v=shop4&page=/inbox#wa0001">← 店員收件匣</a><b>顧客試聊</b><button id="reset" class="outline">重開對話</button></div><small id="replyMode" role="status" style="padding:7px 16px;background:white"></small><div id="g"></div><div id="quick"></div><form class="flex" id="gf"><input maxlength="1500" placeholder="輸入顧客訊息" required><button class="primary">傳送</button></form></section>
 <dialog id="modal"><div class="between"><h2 id="heading"></h2><button data-icon="close" aria-label="關閉" onclick="$('modal').close()"></button></div><div id="panel"></div><div id="cost" hidden></div></dialog>
 <script>
 if(new URLSearchParams(location.search).get('page')==='/guest'){
@@ -519,8 +519,8 @@ function processSale(r,text,items,model={},now=Date.now()){
 }
 
 const memoryKey='flora-shop-demo-v2'
-const page=new URLSearchParams(location.search).get('page')||'/'
-const blank=()=>({id:'wa0001',name:'試聊顧客',log:[],facts:{},manual:false})
+const page=(new URLSearchParams(location.search).get('page')||'/').replace(/^\/trial$/, '/')
+const blank=()=>({id:'wa0001',name:'訪客',log:[],facts:{},manual:false})
 const version=rows=>({rev:0,history:[{at:Date.now(),rows}]})
 let db
 try{db=JSON.parse(sessionStorage.getItem(memoryKey))}catch{}
@@ -636,7 +636,7 @@ async function fetch(url,opts={}){
 }
 ;return {pictures,photoOK,page,fetch,memoryKey,urgent}})();
 
-const $=i=>document.getElementById(i),solo=page==='/guest'||page==='/trial'
+const $=i=>document.getElementById(i),solo=page==='/guest'
 $('app').hidden=solo;$('guest').hidden=!solo
 const paths={inbox:'M3 5h18v14H3z M3 13h5l2 3h4l2-3h5',bag:'M4 7h16l1 14H3z M9 9V6a3 3 0 0 1 6 0v3',chart:'M4 3v18h17M9 16v-5m5 5V5m5 11V8',phone:'M7 2h10q2 0 2 2v16q0 2-2 2H7q-2 0-2-2V4q0-2 2-2M11 18h2',gear:'M3 7h4m4 0h10M3 17h10m4 0h4M7 5h4v4H7zM13 15h4v4h-4z',external:'M14 3h7v7m0-7L10 14M10 5H4v15h15v-6',search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6',send:'M3 3l18 9-18 9 3-9zM6 12h15',bolt:'M14 2 4 14h7l-1 8 10-13h-7z',close:'M6 6l12 12M18 6 6 18',back:'M15 5 8 12l7 7',info:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 11v5m0-9v1',user:'M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 6 0 0 1 16 0',date:'M3 5h18v16H3zM7 3v4m10-4v4M3 10h18',pin:'M19 10q0 5-7 12-7-7-7-12a7 7 0 1 1 14 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0',cash:'M2 5h20v14H2zM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',tag:'M3 3h9l9 9-9 9-9-9zM8 8h.2'}
 const icon=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/></svg>'
@@ -668,7 +668,7 @@ function list(){
 }
 function log(el,r){
  const box=$(el);box.replaceChildren();let date=''
- if(!r.log.length)box.innerHTML='<div class="notice">'+(solo?'歡迎來到31 Florist，試試下方的快捷訊息。':'等待顧客訊息<br><a class="outline" href="?page=/trial">開啟顧客模擬器 ↗</a>')+'</div>'
+ if(!r.log.length)box.innerHTML='<div class="notice">'+(solo?'歡迎來到31 Florist，試試下方的快捷訊息。':'等待顧客訊息')+'</div>'
  for(let m of r.log){
  let day=new Date(m.at).toLocaleDateString('zh-TW')
  if(day!==date){date=day;box.insertAdjacentHTML('beforeend','<div class="day">'+(day===new Date().toLocaleDateString('zh-TW')?'今天 · ':'')+day+'</div>')}
@@ -707,9 +707,9 @@ function show(k){
  $('cost').hidden=k!=='cost';box.replaceChildren()
  if(k==='more'){
  $('heading').textContent='更多'
- box.innerHTML='<div class="shopMenu"><a href="?page=/faq">常見問答 ›</a><a href="?page=/fees">用量與費用 ›</a><button id="shiftNow">下班，重新計算來訊</button><a href="?page=/guest">店主連線試聊 ›</a><button id="redo">重設示範資料</button><small>虛構資料，請勿輸入個資。示範不會發送 WhatsApp。</small></div>'
+ box.innerHTML='<div class="shopMenu"><a href="?v=shop4&page=/faq">常見問答 ›</a><a href="?v=shop4&page=/fees">用量與費用 ›</a><button id="shiftNow">下班，重新計算來訊</button><button id="redo">重設示範資料</button><small>虛構資料，請勿輸入個資。示範不會發送 WhatsApp。</small></div>'
  $('shiftNow').onclick=()=>{$('modal').close();work('shift')}
- $('redo').onclick=()=>{if(confirm('清除這次示範的變更？')){sessionStorage.removeItem(memoryKey);location.href='?page=/'}}
+ $('redo').onclick=()=>{if(confirm('清除這次示範的變更？')){sessionStorage.removeItem(memoryKey);location.href='?v=shop4&page=/'}}
  }
  if(k==='detail')box.innerHTML=details(r)
  if(k==='settings')box.innerHTML='<p>本頁只使用虛構資料與本機規則，不會發送 WhatsApp 訊息。請勿輸入個人資料。</p><button onclick="sessionStorage.removeItem(memoryKey);location.reload()">重設示範</button>'
@@ -727,7 +727,7 @@ async function refresh(){
  try{const data=await(await fetch('/state')).json();if(n!==seq)return
  let changed=JSON.stringify(data.rooms)!==JSON.stringify(state?.rooms)
  state=data
- $('mode').textContent=floristEndpoint?'AI 試聊已配置 · 示範資料':'本機規則示範'
+ $('mode').textContent=floristEndpoint?'已配置 · 示範資料':'本機規則示範'
  $('status').textContent=state.wa?'WhatsApp 已配置':'示範 · 勿填個資'
  if(fees){loadBill();return;}if(home)dash();else if(!storePage&&changed){if(route==='/inbox'&&!location.hash&&!last)id=Object.values(state.rooms).sort((a,b)=>(b.log.at(-1)?.at||0)-(a.log.at(-1)?.at||0))[0].id;if(!current())id='wa0001';render()}
 
@@ -882,7 +882,7 @@ if(home||storePage||fees){
  document.querySelector('header h1').textContent=fees?'用量與費用':home?'31 Florist':prod?'商品管理':'知識庫'
  document.title=document.querySelector('header h1').textContent+' · 31 Florist'
 }
-for(let link of document.querySelectorAll('nav a'))link.classList.toggle('selected',link.getAttribute('href')==='?page='+route)
+for(let link of document.querySelectorAll('nav a'))link.classList.toggle('selected',link.getAttribute('href')==='?v=shop4&page='+route)
 async function manage(op,data={}){
  let res=await fetch('/manage',{method:'POST',headers:{'x-demo':'1'},body:JSON.stringify({kind,op,rev:book?.rev,...data})})
  if(!res.ok)throw Error(res.status===409?'資料已更新，請重新整理後再試。':'請檢查重複項目、欄位長度和價格。每次上限 500 筆、200 KB。')
@@ -908,9 +908,9 @@ function dash(){
  html+='<div class="between taskbar"><h2>待跟進</h2><button aria-pressed="'+onlyOrders+'" onclick="toggleOrders()">'+(onlyOrders?'顯示全部':'只看下單意向')+'</button></div>'
  for(const t of queue){
  const r=state.rooms[t.id],f=r.facts||{}
- html+='<a class="caseRow" href="?page=/inbox#'+t.id+'"><div><b>'+esc(title(r))+'</b><small>'+esc([f.zone,f.budget?'RM '+f.budget:''].filter(Boolean).join(' · '))+'</small><time>'+stamp(t.at).slice(-5)+'</time></div><div><span>'+t.label+'</span><div class="preview">'+esc(t.text)+'</div></div></a>'
+ html+='<a class="caseRow" href="?v=shop4&page=/inbox#'+t.id+'"><div><b>'+esc(title(r))+'</b><small>'+esc([f.zone,f.budget?'RM '+f.budget:''].filter(Boolean).join(' · '))+'</small><time>'+stamp(t.at).slice(-5)+'</time></div><div><span>'+t.label+'</span><div class="preview">'+esc(t.text)+'</div></div></a>'
  }
- $('surface').innerHTML=html+(queue.length?'':'<p>目前沒有符合的待辦</p>')+'<a class="allChats" href="?page=/inbox">所有對話 →</a>'
+ $('surface').innerHTML=html+(queue.length?'':'<p>目前沒有符合的待辦</p>')+'<a class="allChats" href="?v=shop4&page=/inbox">所有對話 →</a>'
 
 }
 const rows=()=>book.draft??book.history.at(-1).rows
